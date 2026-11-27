@@ -1,6 +1,6 @@
 # Personal Schedule Context (Template)
 
-> Copy this file to `context.md` and replace the placeholders below with your own preferences. `context.md` is listed in `.gitignore` so your private schedule details stay local.
+> Store a private copy of this template wherever you prefer—such as in **Nextcloud** (Notes or WebDAV file), **Google Drive / Google Docs**, **Notion**, an **Obsidian** vault, a **private Git repo**, or a local gitignored `context.md`. Replace the placeholders below with your own preferences; any equivalent Markdown, rich-document, plain-text, YAML, or JSON structure works.
 
 ## General
 

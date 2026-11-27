@@ -5,7 +5,7 @@ description: Portable, user-agnostic schedule, focus-hour, and task planner. Bre
 
 # Focus Schedule Planner
 
-A portable, user-agnostic workflow for turning goals and brain dumps into conflict-free time blocks and actionable checklists. This skill contains no personal data; it ingests user context at runtime from a provided document, file, or prompt and applies its actions to the user's connected calendar and task tools (or outputs portable plans if no tools are connected).
+A portable, user-agnostic workflow for turning goals and brain dumps into conflict-free time blocks and actionable checklists. This skill contains no personal data and makes no assumptions about where user context lives. At runtime, it ingests context from any storage source—local files, cloud drives, cloud docs, self-hosted storage, knowledge bases, URLs, or inline prompts—and applies its actions to the user's connected calendar and task tools (or outputs portable plans if no tools are connected).
 
 ## When to Use
 
@@ -18,7 +18,21 @@ A portable, user-agnostic workflow for turning goals and brain dumps into confli
 
 ### 1. Load User Context Dynamically
 
-Before planning, read the user's context from an attached document, linked file, or inline instructions. Extract:
+Before planning, resolve and read the user's runtime context from **whatever storage backend or input channel** they specify or attach. Treat `context.example.md` as a reference schema rather than a fixed path—accept equivalent fields in Markdown, rich documents, plain text, YAML, or JSON from any host:
+
+- **Local or synced files:** e.g., `context.md`, `*.local.*`, Obsidian vault notes, or cloud-synced desktop folders.
+- **Cloud drives & documents:** e.g., Google Drive files, Google Docs, OneDrive, or Dropbox.
+- **Self-hosted & WebDAV storage:** e.g., Nextcloud, OwnCloud, or private WebDAV endpoints.
+- **Knowledge bases & private repos:** e.g., Notion pages, private Git repositories, or personal wikis.
+- **Direct input:** Attached files, readable URLs, or inline prompt instructions.
+
+**Source resolution:**
+
+1. If the user provides a file path, document title, URL, or hosting service reference, read it using whatever filesystem, web, CLI, or MCP/integration tool is available in the current environment.
+2. If no source is specified, check for an attached context file or an accessible local file (such as `context.md`), or ask where the context is stored.
+3. If the agent lacks permissions or connectors for the user's chosen host (e.g., a private Nextcloud server or Google Doc without an active integration), ask the user to paste or attach the context rather than guessing.
+
+From the loaded context, extract:
 
 - **Target write calendar:** The single dedicated planner calendar where events may be created, edited, or deleted.
 - **Read-only calendars:** All other calendars (primary, work, academic, fitness, holidays, external feeds) to inspect for conflicts without modifying.
@@ -77,7 +91,7 @@ If running on an agent or environment without connected calendar or task-writing
 
 ## Gotchas
 
-- **Never hardcode personal details:** Keep the skill strictly abstracted from any specific person, city, employer, or account. Always read those from the user's runtime context input.
+- **Never hardcode personal details or storage locations:** Keep the skill strictly abstracted from any specific person, city, employer, account, file path, URL, or hosting provider. Always resolve context location and personal details from the user's runtime input.
 - **Never write to primary or external calendars:** Modifying non-dedicated calendars creates clutter and risks corrupting shared or synced schedules.
 - **Account for transit and transitions:** Back-to-back blocks across physical locations fail in practice; always include commute buffers when transport is involved.
 - **Avoid over-scheduling:** Leave breathing room and buffer slots so a single delay does not collapse the entire week.

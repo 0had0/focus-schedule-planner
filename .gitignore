@@ -1,6 +1,7 @@
-# Private user context and local overrides
-context.md
-*.local.md
+# Private user context and local overrides (any format)
+context.*
+!context.example.md
+*.local.*
 .env
 .env.*
 

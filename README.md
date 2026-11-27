@@ -1,67 +1,81 @@
 # Focus Schedule Planner
 
-A portable, user-agnostic agent skill (`SKILL.md`) that turns brain dumps and goals into conflict-free time blocks and actionable checklists.
+A portable, user-agnostic and storage-agnostic agent skill (`SKILL.md`) that turns brain dumps and goals into conflict-free time blocks and actionable checklists.
 
-By separating **reusable planning rules** (`SKILL.md`) from **private user preferences** (`context.md`), this repository stays safe to share publicly while adapting to any calendar setup, routine, or AI platform.
+By separating **reusable planning rules** (`SKILL.md`) from **private user preferences**, this repository stays safe to share publicly while letting you host your runtime context anywhere—Nextcloud, Google Drive, Google Docs, Notion, an Obsidian vault, a private Git repo, or a local file.
 
 ## Repository Contents
 
 | File | Purpose | Committed |
 | --- | --- | --- |
-| `SKILL.md` | Core planning workflow, routing rules, buffer logic, and fallback behavior | Yes |
-| `context.example.md` | Anonymized template for calendars, peak hours, commute buffers, and routines | Yes |
-| `.gitignore` | Prevents `context.md`, `*.local.md`, `*.ics`, and `.env` from being committed | Yes |
-| `README.md` | Usage guide across AI agents | Yes |
-| `context.md` | Your private runtime context (created locally from `context.example.md`) | No (ignored) |
+| `SKILL.md` | Core planning workflow, storage-agnostic context resolution, routing rules, and fallback behavior | Yes |
+| `context.example.md` | Anonymized template schema for calendars, peak hours, commute buffers, and routines | Yes |
+| `.gitignore` | Prevents `context.*` (except `context.example.md`), `*.local.*`, `*.ics`, and `.env` from being committed | Yes |
+| `README.md` | Setup and hosting guide across storage providers and AI agents | Yes |
 
 ## Quick Start
 
-1. **Clone the repository:**
+1. **Get the skill:**
 
    ```bash
    git clone <your-repo-url>
    cd focus-schedule-planner
    ```
 
-2. **Create your private context file:**
+   *(Or copy `SKILL.md` directly into your agent's skills directory or system prompt.)*
 
-   ```bash
-   cp context.example.md context.md
-   ```
+2. **Host your private context anywhere you like:**
 
-   Fill in `context.md` with your dedicated planner calendar name, read-only calendars, peak focus hours, transit buffers, routines, and preferred communication style.
+   Use `context.example.md` as a schema and place your filled-in copy on any host your agent can read—or paste it directly into a session.
 
-3. **Pair `SKILL.md` and `context.md` in any AI agent** (see setup options below) and ask it to plan your day, run a weekly review, organize a brain dump, or reschedule after a disruption.
+   - **Local file:** `cp context.example.md context.md` (gitignored automatically)
+   - **Nextcloud / OwnCloud / Google Drive / Google Docs / Notion / Obsidian:** Store your filled-in template there and point your agent to the document link, title, sync path, or MCP/connector tool.
+
+3. **Pair `SKILL.md` with your context source** and ask your agent to plan your day, run a weekly review, organize a brain dump, or reschedule after a disruption.
+
+## Storage-Agnostic Context Hosting
+
+`SKILL.md` never hardcodes a file path or hosting provider. At runtime, the agent resolves your context from whatever source you provide:
+
+| Storage / Host | How to Connect & Use |
+| --- | --- |
+| **Nextcloud / OwnCloud** | Save as a Nextcloud Note or Markdown file. Read via a Nextcloud/WebDAV MCP server or CLI, a local Nextcloud desktop sync path, or by pasting/attaching the exported note. |
+| **Google Drive / Google Docs** | Keep a private Google Doc or Drive Markdown file following the `context.example.md` sections. Point your agent to the doc title, Drive URL, or file ID using a Google Workspace / Drive integration or upload. |
+| **Local File / Obsidian / Private Git** | Copy `context.example.md` to a gitignored `context.md` (or store inside your private Obsidian vault or private repo) and attach or `@`-mention its path. |
+| **Notion / OneDrive / Dropbox / URL** | Reference the page or synced file through your agent's connector, MCP server, or web/file fetch tool. |
+| **No External Storage / Inline** | Paste your context snippet directly into the chat or system context—no files or cloud integrations required. |
+
+> **Note:** If an agent cannot access your chosen host directly (e.g., no Nextcloud WebDAV or Google Docs connector in that environment), it will ask you to attach or paste your context instead of guessing.
 
 ## Using with Any AI Agent
 
 ### Gemini (Antigravity, Gemini CLI, or Gems)
 
-- **Agent Skills (`Antigravity` / `Gemini CLI`):** Copy or symlink this folder into your skills directory (e.g., `~/.gemini/skills/focus-schedule-planner/` or a project `.gemini/skills/` directory). Keep `context.md` locally outside public repos and reference `@context.md` in your prompt or session instructions.
-- **Gemini Gems / Web:** Upload `SKILL.md` and your local `context.md` as Gem knowledge files, or paste `context.md` into a chat with Google Calendar / Tasks extensions enabled.
+- **Agent Skills (`Antigravity` / `Gemini CLI`):** Copy or symlink this folder into `~/.gemini/skills/focus-schedule-planner/` (or a workspace `.gemini/skills/`). Point the prompt to your context wherever it lives—e.g., a Google Doc via Workspace/Drive tools, a Nextcloud synced/WebDAV path, or a local `@context.md`.
+- **Gemini Gems / Web:** Add `SKILL.md` to Gem instructions or knowledge. Reference a private Google Doc directly or upload/paste your context from Nextcloud or local storage.
 
 ### Claude (Claude Code, Claude Desktop, or Projects)
 
-- **Claude Code:** Place the folder in `~/.claude/skills/focus-schedule-planner/` (or `.claude/skills/` in a private workspace) and mention your local `context.md` when starting a planning session.
-- **Claude Desktop / Claude.ai Projects:** Add `SKILL.md` and your local `context.md` to a private Claude Project. Connect calendar/task MCP servers if available; otherwise, the skill falls back to Markdown schedules and `.ics` exports.
+- **Claude Code:** Place the folder in `~/.claude/skills/focus-schedule-planner/` (or `.claude/skills/`) and point Claude to a local `context.md`, a Nextcloud/WebDAV sync path, or an MCP-connected Google Doc or Notion page.
+- **Claude Desktop / Claude.ai Projects:** Add `SKILL.md` to Project instructions/files. Connect a Google Drive, Nextcloud, or filesystem MCP server to pull runtime context dynamically, or upload your context document to a private Project.
 
 ### ChatGPT (Projects or Custom GPTs)
 
-- **ChatGPT Projects:** Create a private Project, paste or upload `SKILL.md` in Project instructions/files, and upload your local `context.md` as a private reference file.
-- **Custom GPT:** Keep `SKILL.md` as the GPT's core instructions (without personal info) and provide `context.md` per session or in private chat context.
+- **ChatGPT Projects:** Add `SKILL.md` to Project instructions, then attach your context file or connect Google Drive / OneDrive / Notion so ChatGPT reads your latest preferences at runtime.
+- **Custom GPT:** Keep `SKILL.md` as the GPT's core instructions (with zero personal data) and supply your context via file upload, connected cloud doc, or session prompt.
 
 ### Local LLMs (Ollama, LM Studio, Open WebUI, llama.cpp)
 
-- Load `SKILL.md` as the **System Prompt** (or a workspace knowledge document).
-- Attach or paste your local `context.md` at the start of the conversation alongside your brain dump or existing calendar commitments.
-- Because local setups often lack live calendar tools, the **Tool-Agnostic Fallback** in `SKILL.md` automatically outputs:
+- Load `SKILL.md` as the **System Prompt** (or a workspace knowledge file).
+- Provide your context from a Nextcloud WebDAV mount, local sync directory, file upload, or pasted snippet.
+- When no calendar or task tools are connected, the **Tool-Agnostic Fallback** in `SKILL.md` automatically outputs:
   - A clean Markdown schedule table (`Day`, `Time`, `Block`, `Goal`, `Buffer/Notes`)
   - A Markdown checklist (`- [ ] ...`) for tasks under 30 minutes
   - An importable `.ics` file or JSON payload when requested
 
 ## Example Prompts
 
-- **Brain Dump to Schedule:** *"Here is everything on my plate this week: [paste notes]. Break this down, route tasks, and schedule focus blocks using my context."*
-- **Weekly Review:** *"Run a weekly review for next Monday–Sunday. Check all my calendars, flag tight transitions, and update my dedicated planner calendar."*
-- **Daily Check-In:** *"Run today's check-in and give me a concise game plan with commute buffers."*
-- **Disruption Recovery:** *"My afternoon meeting ran 45 minutes over. Reschedule my remaining planner blocks without breaking my evening cutoff."*
+- **Using Google Docs / Drive:** *"Read my `Focus Schedule Context` Google Doc, check all calendars for next week, and populate focus blocks on my planner calendar."*
+- **Using Nextcloud:** *"Fetch my context from Nextcloud (`/Notes/schedule-context.md`) and run today's check-in with commute buffers."*
+- **Using a Local File:** *"Using `@context.md`, break down this brain dump, route tasks, and schedule deep-work blocks."*
+- **Disruption Recovery:** *"My afternoon meeting ran 45 minutes over. Use my context to reschedule remaining planner blocks without breaking my evening cutoff."*
