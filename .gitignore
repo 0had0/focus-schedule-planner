@@ -1,0 +1,11 @@
+# Private user context and local overrides
+context.md
+*.local.md
+.env
+.env.*
+
+# Exported or generated calendar payloads
+*.ics
+
+# OS / editor noise
+.DS_Store
